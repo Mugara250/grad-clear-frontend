@@ -4,7 +4,12 @@ const NotFoundPage = () => {
   return (
     <div>
       <h2>Page not found</h2>
-      <Link to="/">Back to Home</Link>
+      <Link
+        to="/"
+        className="text-gray-600 hover:text-gray-900 hover:underline"
+      >
+        Back to Home
+      </Link>
     </div>
   );
 };
