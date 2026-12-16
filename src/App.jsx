@@ -7,6 +7,7 @@ import ClearanceTypePage from "./pages/ClearanceTypePage";
 import DepartmentPage from "./pages/DepartmentPage";
 import StudentPage from "./pages/StudentPage";
 import OfficerPage from "./pages/OfficerPage";
+import OfficerDetailPage from "./pages/OfficerDetailPage";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="departments" element={<DepartmentPage />} />
         <Route path="students" element={<StudentPage />} />
         <Route path="officers" element={<OfficerPage />} />
+        <Route path="officers/:id" element={<OfficerDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

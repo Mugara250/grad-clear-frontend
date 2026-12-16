@@ -7,3 +7,5 @@ export const updateStudent = (id, data) =>
 export const deleteStudent = (id) => api.delete(`/students/delete/${id}`);
 export const getAllStudentsByLastName = (lastName) =>
   api.get("/students/by-last-name", { params: { lastName } });
+export const getStudentsOfOfficer = (officerId) =>
+  api.get(`/students/of-officer/${officerId}`);
