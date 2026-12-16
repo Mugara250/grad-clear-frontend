@@ -219,7 +219,7 @@ const StudentPage = () => {
         >
           Search
         </button>
-        <button className="rounded px-3 py-1" onClick={handleShowAll}>
+        <button className="border rounded px-3 py-1" onClick={handleShowAll}>
           Show all
         </button>
       </div>
