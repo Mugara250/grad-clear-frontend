@@ -6,7 +6,7 @@ import {
   getFreeDepartments,
   updateDepartment,
 } from "../services/departmentService";
-import { readError } from "../api/api";
+import showError from "../utilities/showError";
 
 const emptyForm = { deptNumber: "", name: "" };
 
@@ -29,7 +29,7 @@ const DepartmentPage = () => {
           : await getAllDepartments();
       setDepartments(response.data);
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     } finally {
       setLoading(false);
     }
@@ -67,7 +67,7 @@ const DepartmentPage = () => {
       resetForm();
       await loadDepartments();
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     }
   }
 
@@ -89,14 +89,14 @@ const DepartmentPage = () => {
     setError("");
     setMessage("");
     try {
-      const response = await deleteDepartment(dept.id);
+      await deleteDepartment(dept.id);
       setMessage(
         `Department ${dept.deptNumber} - ${dept.name} deleted successfully`,
       );
       if (editingId === dept.id) resetForm();
       await loadDepartments();
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     }
   }
 

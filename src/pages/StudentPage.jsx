@@ -6,7 +6,7 @@ import {
   getAllStudentsByLastName,
   updateStudent,
 } from "../services/studentService";
-import { readError } from "../api/api";
+import showError from "../utilities/showError";
 
 const emptyForm = {
   firstName: "",
@@ -122,18 +122,6 @@ const StudentPage = () => {
     } catch (error) {
       setError(showError(error));
     }
-  }
-
-  function showError(err) {
-    if (err.response) {
-      const data = err.response.data;
-      const text =
-        typeof data === "string"
-          ? data
-          : data?.message || data?.error || "Request failed";
-      return err.response.status + ": " + text;
-    }
-    return readError(err);
   }
 
   return (

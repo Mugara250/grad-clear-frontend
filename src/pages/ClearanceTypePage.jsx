@@ -5,7 +5,7 @@ import {
   getAllClearanceTypes,
   updateClearanceType,
 } from "../services/clearanceTypeService";
-import { readError } from "../api/api";
+import showError from "../utilities/showError";
 
 const ClearanceTypePage = () => {
   const [types, setTypes] = useState([]);
@@ -22,7 +22,7 @@ const ClearanceTypePage = () => {
       const response = await getAllClearanceTypes();
       setTypes(response.data);
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     } finally {
       setLoading(false);
     }
@@ -49,7 +49,7 @@ const ClearanceTypePage = () => {
       resetForm();
       await loadTypes();
     } catch (error) {
-      setMessage(readError(error));
+      setMessage(showError(error));
     }
   }
 
@@ -75,7 +75,7 @@ const ClearanceTypePage = () => {
       if (editingId === type.id) resetForm();
       await loadTypes();
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     }
   }
   return (
