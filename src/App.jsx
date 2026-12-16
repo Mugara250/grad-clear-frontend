@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ClearanceTypePage from "./pages/ClearanceTypePage";
 import DepartmentPage from "./pages/DepartmentPage";
+import StudentPage from "./pages/StudentPage";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="clearance-types" element={<ClearanceTypePage />} />
         <Route path="departments" element={<DepartmentPage />} />
+        <Route path="students" element={<StudentPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
