@@ -5,3 +5,5 @@ export const createStudent = (data) => api.post("/students/save", data);
 export const updateStudent = (id, data) =>
   api.put(`/students/update/${id}`, data);
 export const deleteStudent = (id) => api.delete(`/students/delete/${id}`);
+export const getAllStudentsByLastName = (lastName) =>
+  api.get("/students/by-last-name", { params: { lastName } });

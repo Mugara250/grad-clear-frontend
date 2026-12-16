@@ -3,6 +3,7 @@ import {
   createStudent,
   deleteStudent,
   getAllStudents,
+  getAllStudentsByLastName,
   updateStudent,
 } from "../services/studentService";
 import { readError } from "../api/api";
@@ -22,6 +23,7 @@ const StudentPage = () => {
   const [message, setMessage] = useState("");
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
+  const [searchText, setSearchText] = useState("");
 
   async function loadStudents() {
     try {
@@ -30,10 +32,30 @@ const StudentPage = () => {
       const response = await getAllStudents();
       setStudents(response.data);
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     } finally {
       setLoading(false);
     }
+  }
+
+  async function handleSearch() {
+    try {
+      setLoading(true);
+      setError("");
+      setMessage("");
+      const response = await getAllStudentsByLastName(searchText);
+      setStudents(response.data);
+    } catch (error) {
+      setError(showError(error));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleShowAll() {
+    setSearchText("");
+    setMessage("");
+    loadStudents();
   }
 
   useEffect(() => {
@@ -59,7 +81,7 @@ const StudentPage = () => {
       resetForm();
       await loadStudents();
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     }
   }
 
@@ -98,9 +120,22 @@ const StudentPage = () => {
       if (editingId === student.id) resetForm();
       await loadStudents();
     } catch (error) {
-      setError(readError(error));
+      setError(showError(error));
     }
   }
+
+  function showError(err) {
+    if (err.response) {
+      const data = err.response.data;
+      const text =
+        typeof data === "string"
+          ? data
+          : data?.message || data?.error || "Request failed";
+      return err.response.status + ": " + text;
+    }
+    return readError(err);
+  }
+
   return (
     <div>
       <h2 className="mb-4 text-xl font-semibold">Students</h2>
@@ -170,8 +205,28 @@ const StudentPage = () => {
         )}
       </form>
 
+      <div className="mb-3 flex gap-2">
+        <input
+          type="text"
+          className="border border-gray-400 rounded px-3 py-1"
+          placeholder="Search by last name"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
+        <button
+          className="rounded bg-blue-600 px-3 py-1 text-white"
+          onClick={handleSearch}
+        >
+          Search
+        </button>
+        <button className="rounded px-3 py-1" onClick={handleShowAll}>
+          Show all
+        </button>
+      </div>
       {loading ? (
         <p>Loading...</p>
+      ) : students.length === 0 && !error ? (
+        <p>No student found</p>
       ) : (
         <table className="w-full border-collapse text-left">
           <thead>
