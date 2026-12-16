@@ -5,6 +5,7 @@ import {
   getAllClearanceTypes,
   updateClearanceType,
 } from "../services/clearanceTypeService";
+import { readError } from "../api/api";
 
 const ClearanceTypePage = () => {
   const [types, setTypes] = useState([]);
@@ -21,7 +22,7 @@ const ClearanceTypePage = () => {
       const response = await getAllClearanceTypes();
       setTypes(response.data);
     } catch (error) {
-      setError(error.message);
+      setError(readError(error));
     } finally {
       setLoading(false);
     }
@@ -48,7 +49,7 @@ const ClearanceTypePage = () => {
       resetForm();
       await loadTypes();
     } catch (error) {
-      setMessage(error.message);
+      setMessage(readError(error));
     }
   }
 
@@ -69,12 +70,12 @@ const ClearanceTypePage = () => {
     setError("");
     setMessage("");
     try {
-      const response = await deleteClearanceType(type.id);
-      setMessage(response.data);
+      await deleteClearanceType(type.id);
+      setMessage(`Clearance type "${type.name}" deleted successfully`);
       if (editingId === type.id) resetForm();
       await loadTypes();
     } catch (error) {
-      setError(error.message);
+      setError(readError(error));
     }
   }
   return (
