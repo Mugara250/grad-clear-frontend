@@ -10,6 +10,7 @@ import OfficerPage from "./pages/OfficerPage";
 import OfficerDetailPage from "./pages/OfficerDetailPage";
 import ClearanceRequestPage from "./pages/ClearanceRequestPage";
 import ClearanceRequestFormPage from "./pages/ClearanceRequestFormPage";
+import ClearanceRequestDetailPage from "./pages/ClearanceRequestDetailPage";
 
 function App() {
   return (
@@ -25,6 +26,10 @@ function App() {
         <Route
           path="clearance-requests/new"
           element={<ClearanceRequestFormPage />}
+        />
+        <Route
+          path="clearance-requests/:id"
+          element={<ClearanceRequestDetailPage />}
         />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
