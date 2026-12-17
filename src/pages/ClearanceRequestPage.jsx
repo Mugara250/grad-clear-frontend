@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import {
+  changeClearanceRequestStatus,
+  deleteClearanceRequest,
   getAllClearanceRequests,
   getClearanceRequestsByStatus,
 } from "../services/clearanceRequestService";
@@ -13,11 +15,17 @@ const statusColors = {
   REJECTED: "text-red-600",
 };
 
+const nextStatuses = {
+  PENDING: ["UNDER_REVIEW", "REJECTED"],
+  UNDER_REVIEW: ["APPROVED", "REJECTED"],
+};
+
 const ClearanceRequestPage = () => {
   const [requests, setRequests] = useState([]);
   const [status, setStatus] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
   async function loadRequests() {
     try {
@@ -38,6 +46,32 @@ const ClearanceRequestPage = () => {
   useEffect(() => {
     loadRequests();
   }, [status]);
+
+  async function handleChangeStatus(e, newStatus) {
+    setError("");
+    setMessage("");
+    try {
+      const response = await changeClearanceRequestStatus(e.id, newStatus);
+      setMessage(response.data || "Status updated successfully");
+      await loadRequests();
+    } catch (err) {
+      setError(showError(err));
+    }
+  }
+
+  async function handleDelete(e) {
+    if (!window.confirm(`Delete the clearance request of ${e.requestDate}?`))
+      return;
+    setError("");
+    setMessage("");
+    try {
+      const response = await deleteClearanceRequest(e.id);
+      setMessage(response.data || "Clearance request deleted successfully");
+      await loadRequests();
+    } catch (err) {
+      setError(showError(err));
+    }
+  }
 
   return (
     <div>
@@ -60,6 +94,7 @@ const ClearanceRequestPage = () => {
         </Link>
       </div>
 
+      {message && <p className="mb-3 text-green-600">{message}</p>}
       {error && <p className="mb-3 text-red-600">{error}</p>}
 
       {loading ? (
@@ -75,6 +110,7 @@ const ClearanceRequestPage = () => {
               <th className="p-2">Officer</th>
               <th className="p-2">Reason</th>
               <th className="p-2">Status</th>
+              <th className="p-2">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -99,6 +135,23 @@ const ClearanceRequestPage = () => {
                   className={`p-2 font-semibold ${statusColors[request.status] || ""}`}
                 >
                   {request.status}
+                </td>
+                <td className="flex flex-wrap gap-2 p-2">
+                  {(nextStatuses[request.status] || []).map((next) => (
+                    <button
+                      key={next}
+                      className={`rounded border px-2 py-0.5 ${statusColors[next]}`}
+                      onClick={() => handleChangeStatus(request, next)}
+                    >
+                      {next}
+                    </button>
+                  ))}
+                  <button
+                    className="rounded border border-red-400 px-2 py-0.5 text-red-600"
+                    onClick={() => handleDelete(request)}
+                  >
+                    Delete
+                  </button>
                 </td>
               </tr>
             ))}
