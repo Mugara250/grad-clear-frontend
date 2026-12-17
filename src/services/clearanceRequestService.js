@@ -7,3 +7,5 @@ export const updateClearanceRequest = (id, data) =>
   api.put(`/clearance-requests/update/${id}`, data);
 export const deleteClearanceRequest = (id) =>
   api.delete(`/clearance-requests/delete/${id}`);
+export const getClearanceRequestsByStatus = (status) =>
+  api.get("/clearance-requests/by-status", { params: { status } });
