@@ -10,3 +10,5 @@ export const updateClearanceDocument = (id, data) =>
   api.put(`/clearance-documents/update/${id}`, data);
 export const deleteClearanceDocument = (id) =>
   api.delete(`/clearance-documents/delete/${id}`);
+export const getDocumentsOfStudent = (regNumber) =>
+  api.get(`/clearance-documents/student/${regNumber}`);

@@ -7,6 +7,7 @@ import {
   updateStudent,
 } from "../services/studentService";
 import showError from "../utilities/showError";
+import { Link } from "react-router";
 
 const emptyForm = {
   firstName: "",
@@ -248,6 +249,12 @@ const StudentPage = () => {
                   >
                     Delete
                   </button>
+                  <Link
+                    className="rounder border px-2 py-0.5 text-blue-600"
+                    to={`/students/${student.regNumber}/clearance-documents`}
+                  >
+                    History
+                  </Link>
                 </td>
               </tr>
             ))}
