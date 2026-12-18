@@ -56,7 +56,7 @@ docker compose up -d
 ### 2. Frontend (React)
 
 ```bash
-git clone https://github.com/Mugara250/grad-clear-frontend
+git clone https://github.com/Mugara250/grad-clear-frontend.git
 cd grad-clear-frontend
 
 npm install
